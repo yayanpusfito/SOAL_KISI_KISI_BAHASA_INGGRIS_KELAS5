@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Kerajaan Nanas - Kuis ASAS Bahasa Inggris Kelas 5</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 35%, #fef08a 75%, #fde047 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Pola Sisik Nanas Halus */
+        .pineapple-pattern {
+            background-color: #fef9c3;
+            background-image: 
+                radial-gradient(circle at 100% 150%, #fef9c3 24%, #fde047 25%, #fde047 28%, #fef9c3 29%, #fef9c3 36%, #fde047 36%, #fde047 40%, transparent 40%, transparent),
+                radial-gradient(circle at 0 150%, #fef9c3 24%, #fde047 25%, #fde047 28%, #fef9c3 29%, #fef9c3 36%, #fde047 36%, #fde047 40%, transparent 40%, transparent),
+                radial-gradient(circle at 50% 100%, #fde047 10%, #fef9c3 11%, #fef9c3 23%, #fde047 24%, #fde047 30%, #fef9c3 31%, #fef9c3 43%, #fde047 44%, #fde047 50%, #fef9c3 51%, #fef9c3 63%, #fde047 64%, #fde047 71%, transparent 71%, transparent),
+                radial-gradient(circle at 100% 50%, #fde047 5%, #fef9c3 6%, #fef9c3 15%, #fde047 16%, #fde047 20%, #fef9c3 21%, #fef9c3 30%, #fde047 31%, #fde047 35%, #fef9c3 36%, #fef9c3 45%, #fde047 46%, #fde047 49%, transparent 50%, transparent),
+                radial-gradient(circle at 0 50%, #fde047 5%, #fef9c3 6%, #fef9c3 15%, #fde047 16%, #fde047 20%, #fef9c3 21%, #fef9c3 30%, #fde047 31%, #fde047 35%, #fef9c3 36%, #fef9c3 45%, #fde047 46%, #fde047 49%, transparent 50%, transparent);
+            background-size: 60px 30px;
+        }
+
+        /* Animasi Mengambang */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: float 3.5s ease-in-out infinite;
+        }
+
+        @keyframes floatCloud {
+            0% { transform: translateX(-10vw); }
+            100% { transform: translateX(110vw); }
+        }
+        .cloud-1 { animation: floatCloud 38s linear infinite; }
+        .cloud-2 { animation: floatCloud 52s linear infinite; animation-delay: -20s; }
+
+        /* Efek Tombol 3D Kerajaan */
+        .btn-royal {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 5px 0 #b45309;
+        }
+        .btn-royal:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #b45309;
+        }
+        .btn-royal:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #b45309;
+        }
+
+        .btn-green-royal {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 5px 0 #15803d;
+        }
+        .btn-green-royal:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #15803d;
+        }
+        .btn-green-royal:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #15803d;
+        }
+
+        /* Kartu Pilihan Jawaban */
+        .option-card {
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 0 #cbd5e1;
+        }
+        .option-card:hover:not(:disabled) {
+            transform: translateY(-2px);
+            border-color: #f59e0b;
+            background-color: #fffbeb;
+            box-shadow: 0 6px 0 #f59e0b;
+        }
+        .option-card:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #f59e0b;
+        }
+
+        /* Status Jawaban Benar & Salah */
+        .option-correct {
+            background-color: #22c55e !important;
+            border-color: #15803d !important;
+            color: #ffffff !important;
+            box-shadow: 0 5px 0 #15803d !important;
+            animation: popScale 0.35s ease;
+        }
+        .option-wrong {
+            background-color: #ef4444 !important;
+            border-color: #b91c1c !important;
+            color: #ffffff !important;
+            box-shadow: 0 5px 0 #b91c1c !important;
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes popScale {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+            75% { transform: translateX(-4px); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fef9c3; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #f59e0b; border-radius: 10px; }
+    </style>
+</head>
+<body class="relative text-slate-800 flex flex-col justify-between">
+
+    <!-- Dekorasi Langit & Kastil Kerajaan Nanas -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <!-- Matahari Tropis -->
+        <div class="absolute top-6 right-8 w-20 h-20 bg-yellow-300 rounded-full shadow-[0_0_50px_#fde047] opacity-90"></div>
+        <!-- Awan Bergerak -->
+        <div class="cloud-1 absolute top-12 left-0 opacity-80">
+            <svg width="120" height="50" viewBox="0 0 120 50" fill="white">
+                <path d="M25 45 H95 A20 20 0 0 0 95 5 A25 25 0 0 0 50 10 A18 18 0 0 0 25 45 Z"/>
+            </svg>
+        </div>
+        <div class="cloud-2 absolute top-28 left-0 opacity-70">
+            <svg width="95" height="40" viewBox="0 0 120 50" fill="white">
+                <path d="M25 45 H95 A20 20 0 0 0 95 5 A25 25 0 0 0 50 10 A18 18 0 0 0 25 45 Z"/>
+            </svg>
+        </div>
+
+        <!-- Bukit Hijau & Siluet Kastil Nanas di Bawah -->
+        <div class="absolute bottom-0 left-0 right-0 h-36 bg-gradient-to-t from-emerald-600 to-lime-500 rounded-t-[100%] scale-x-125"></div>
+        <div class="absolute bottom-0 left-4 opacity-90 hidden sm:block">
+            <!-- Menara Kastil Nanas Kiri -->
+            <svg width="130" height="170" viewBox="0 0 130 170">
+                <!-- Daun Mahkota Nanas -->
+                <path d="M65 5 L45 45 L65 35 L85 45 Z" fill="#15803d"/>
+                <path d="M40 20 L30 55 L55 42 Z" fill="#16a34a"/>
+                <path d="M90 20 L100 55 L75 42 Z" fill="#16a34a"/>
+                <!-- Badan Kastil Nanas -->
+                <rect x="30" y="45" width="70" height="115" rx="32" fill="#f59e0b" stroke="#b45309" stroke-width="3"/>
+                <path d="M35 75 L95 115 M35 115 L95 75 M35 110 L95 150 M35 150 L95 110" stroke="#d97706" stroke-width="2.5"/>
+                <!-- Gerbang Kastil -->
+                <path d="M52 160 V125 A13 13 0 0 1 78 125 V160 Z" fill="#78350f"/>
+            </svg>
+        </div>
+        <div class="absolute bottom-0 right-6 opacity-90 hidden sm:block">
+            <!-- Menara Kastil Nanas Kanan -->
+            <svg width="110" height="150" viewBox="0 0 130 170">
+                <path d="M65 5 L45 45 L65 35 L85 45 Z" fill="#15803d"/>
+                <path d="M40 20 L30 55 L55 42 Z" fill="#16a34a"/>
+                <path d="M90 20 L100 55 L75 42 Z" fill="#16a34a"/>
+                <rect x="30" y="45" width="70" height="115" rx="32" fill="#fbbf24" stroke="#b45309" stroke-width="3"/>
+                <path d="M35 75 L95 115 M35 115 L95 75" stroke="#d97706" stroke-width="2.5"/>
+                <circle cx="65" cy="95" r="10" fill="#fef08a" stroke="#b45309" stroke-width="2"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Canvas Confetti -->
+    <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- Header / Navbar -->
+    <header class="relative z-10 w-full max-w-5xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between">
+        <div class="flex items-center gap-2.5 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-2xl border-2 border-amber-400 shadow-md">
+            <!-- Logo Nanas Raja -->
+            <div class="w-9 h-9 flex items-center justify-center bg-amber-100 rounded-xl">
+                <svg class="w-7 h-7" viewBox="0 0 64 64">
+                    <path d="M32 4 L22 20 L32 16 L42 20 Z" fill="#16a34a"/>
+                    <path d="M18 12 L14 25 L26 20 Z" fill="#22c55e"/>
+                    <path d="M46 12 L50 25 L38 20 Z" fill="#22c55e"/>
+                    <ellipse cx="32" cy="40" rx="16" ry="20" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+                    <path d="M20 32 L44 48 M44 32 L20 48" stroke="#fef08a" stroke-width="2"/>
+                    <circle cx="27" cy="37" r="2" fill="#1e293b"/>
+                    <circle cx="37" cy="37" r="2" fill="#1e293b"/>
+                    <path d="M29 43 Q32 46 35 43" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div>
+                <span class="font-display font-bold text-amber-700 text-sm sm:text-base block leading-tight">Kerajaan Nanas</span>
+                <span class="text-[11px] font-bold text-emerald-700 block">ASAS Bahasa Inggris Kelas 5</span>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button id="soundToggleBtn" onclick="toggleSound()" class="bg-white/90 hover:bg-amber-50 text-amber-700 border-2 border-amber-400 p-2.5 rounded-2xl shadow-md transition active:scale-95" title="Suara Efek">
+                <span id="soundIcon" class="text-lg">🔊</span>
+            </button>
+            <button id="homeBtn" onclick="confirmBackHome()" class="hidden bg-white/90 hover:bg-rose-50 text-rose-600 border-2 border-rose-300 px-3 py-2 rounded-2xl shadow-md font-bold text-xs sm:text-sm transition active:scale-95">
+                🏠 Beranda
+            </button>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="relative z-10 flex-grow flex items-center justify-center px-4 py-4">
+        
+        <!-- 1. LAYAR MULAI (START SCREEN) -->
+        <section id="startScreen" class="w-full max-w-2xl bg-white/95 backdrop-blur-md rounded-3xl border-4 border-amber-400 shadow-2xl p-6 sm:p-8 text-center">
+            <div class="inline-block animate-float mb-2">
+                <!-- Ilustrasi Raja Nanas -->
+                <svg class="w-24 h-24 mx-auto drop-shadow-md" viewBox="0 0 100 100">
+                    <!-- Mahkota Emas -->
+                    <path d="M32 22 L38 8 L50 18 L62 8 L68 22 Z" fill="#facc15" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
+                    <!-- Daun Nanas -->
+                    <path d="M50 18 L34 38 L50 32 L66 38 Z" fill="#15803d"/>
+                    <path d="M28 26 L22 44 L40 36 Z" fill="#22c55e"/>
+                    <path d="M72 26 L78 44 L60 36 Z" fill="#22c55e"/>
+                    <!-- Badan Nanas -->
+                    <ellipse cx="50" cy="64" rx="24" ry="30" fill="#f59e0b" stroke="#b45309" stroke-width="3"/>
+                    <path d="M32 50 L68 78 M68 50 L32 78 M30 64 L70 64" stroke="#fde047" stroke-width="2.5" opacity="0.7"/>
+                    <!-- Wajah Ceria -->
+                    <circle cx="42" cy="58" r="3" fill="#1e293b"/>
+                    <circle cx="58" cy="58" r="3" fill="#1e293b"/>
+                    <circle cx="37" cy="64" r="3.5" fill="#fb7185" opacity="0.7"/>
+                    <circle cx="63" cy="64" r="3.5" fill="#fb7185" opacity="0.7"/>
+                    <path d="M44 66 Q50 73 56 66" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <span class="inline-block bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-extrabold px-3 py-1 rounded-full mb-2">
+                ✨ MISI UJIAN ASAS KELAS 5 SD ✨
+            </span>
+            <h1 class="font-display text-2xl sm:text-4xl font-bold text-amber-600 drop-shadow-sm mb-2">
+                Petualangan Kuis Kerajaan Nanas
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base mb-5 max-w-lg mx-auto">
+                Taklukkan <strong class="text-amber-700">60 Soal Ujian Bahasa Inggris</strong> dengan pilihan ganda yang selalu diacak otomatis!
+            </p>
+
+            <!-- Kartu Materi Kisi-Kisi -->
+            <div class="grid grid-cols-2 gap-2.5 text-left mb-6 bg-amber-50/80 p-3.5 rounded-2xl border-2 border-amber-200">
+                <div class="flex items-center gap-2 bg-white p-2 rounded-xl shadow-sm">
+                    <span class="text-xl">💰</span>
+                    <div>
+                        <p class="font-bold text-xs text-slate-800">1. Price of Things</p>
+                        <p class="text-[11px] text-slate-500">15 Soal • Harga Barang</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 bg-white p-2 rounded-xl shadow-sm">
+                    <span class="text-xl">🩺</span>
+                    <div>
+                        <p class="font-bold text-xs text-slate-800">2. Health Problems</p>
+                        <p class="text-[11px] text-slate-500">15 Soal • Masalah Kesehatan</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 bg-white p-2 rounded-xl shadow-sm">
+                    <span class="text-xl">👕</span>
+                    <div>
+                        <p class="font-bold text-xs text-slate-800">3. Types of Clothes</p>
+                        <p class="text-[11px] text-slate-500">15 Soal • Jenis Pakaian</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 bg-white p-2 rounded-xl shadow-sm">
+                    <span class="text-xl">👀</span>
+                    <div>
+                        <p class="font-bold text-xs text-slate-800">4. Parts of the Body</p>
+                        <p class="text-[11px] text-slate-500">15 Soal • Tubuh & Fungsinya</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Pengaturan Pemain -->
+            <div class="space-y-4 max-w-md mx-auto">
+                <div class="text-left">
+                    <label for="playerNameInput" class="block text-xs font-extrabold text-amber-800 uppercase tracking-wider mb-1">
+                        Nama Ksatria Nanas (Siswa):
+                    </label>
+                    <input type="text" id="playerNameInput" placeholder="Ketik namamu di sini..." maxlength="25"
+                        class="w-full px-4 py-3 rounded-2xl border-2 border-amber-300 focus:border-amber-500 focus:outline-none font-bold text-slate-700 bg-amber-50/40 text-center sm:text-left">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+                    <div>
+                        <label for="topicSelect" class="block text-xs font-extrabold text-amber-800 uppercase tracking-wider mb-1">
+                            Pilih Mode Soal:
+                        </label>
+                        <select id="topicSelect" class="w-full px-3 py-2.5 rounded-2xl border-2 border-amber-300 focus:border-amber-500 focus:outline-none font-bold text-sm text-slate-700 bg-white">
+                            <option value="ALL">👑 Semua Materi (60 Soal)</option>
+                            <option value="Price of Things">💰 Price of Things (15 Soal)</option>
+                            <option value="Health Problems">🩺 Health Problems (15 Soal)</option>
+                            <option value="Types of Clothes">👕 Types of Clothes (15 Soal)</option>
+                            <option value="Parts of the Body">👀 Parts of the Body (15 Soal)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="orderSelect" class="block text-xs font-extrabold text-amber-800 uppercase tracking-wider mb-1">
+                            Urutan Soal & Jawaban:
+                        </label>
+                        <select id="orderSelect" class="w-full px-3 py-2.5 rounded-2xl border-2 border-amber-300 focus:border-amber-500 focus:outline-none font-bold text-sm text-slate-700 bg-white">
+                            <option value="SHUFFLE_BOTH">🔀 Acak Soal & Pilihan A-D</option>
+                            <option value="SHUFFLE_OPTIONS">🎲 Urut Soal, Acak Pilihan A-D</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button onclick="startQuiz()" class="w-full btn-green-royal bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-lg sm:text-xl py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2 mt-2 cursor-pointer">
+                    <span>🍍 Mulai Petualangan!</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. LAYAR KUIS (QUIZ SCREEN) -->
+        <section id="quizScreen" class="hidden w-full max-w-3xl">
+            <!-- Top Status Bar -->
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl border-4 border-amber-400 shadow-lg p-3.5 sm:p-4 mb-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <div class="flex items-center gap-2">
+                        <span id="topicBadge" class="bg-amber-100 text-amber-800 border border-amber-300 text-xs font-extrabold px-3 py-1 rounded-full">
+                            💰 Price of Things
+                        </span>
+                        <span class="text-xs sm:text-sm font-extrabold text-slate-600">
+                            Soal <span id="currentQNum" class="text-amber-600 text-base">1</span> / <span id="totalQNum">60</span>
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <!-- Koin Nanas (Skor Benar) -->
+                        <div class="flex items-center gap-1.5 bg-yellow-100 border-2 border-yellow-400 px-3 py-1 rounded-full">
+                            <span class="text-base">🍍</span>
+                            <span id="correctCountBadge" class="font-display font-bold text-amber-800 text-sm">0</span>
+                        </div>
+                        <!-- Tombol Peta Soal -->
+                        <button onclick="toggleMapModal()" class="bg-sky-100 hover:bg-sky-200 text-sky-800 border-2 border-sky-300 px-3 py-1 rounded-full text-xs font-extrabold transition cursor-pointer">
+                            🗺️ Peta Soal
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress Bar Jalur Kerajaan Nanas -->
+                <div class="w-full bg-amber-100 h-3.5 rounded-full overflow-hidden border border-amber-300 p-0.5">
+                    <div id="progressBar" class="bg-gradient-to-r from-emerald-400 via-lime-500 to-amber-500 h-full rounded-full transition-all duration-300" style="width: 2%;"></div>
+                </div>
+            </div>
+
+            <!-- Kartu Pertanyaan -->
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl border-4 border-amber-400 shadow-2xl p-5 sm:p-7">
+                <!-- Kotak Soal -->
+                <div class="pineapple-pattern rounded-2xl border-2 border-amber-300 p-4 sm:p-6 mb-5 shadow-inner">
+                    <div class="flex items-start gap-3">
+                        <div id="questionEmoji" class="text-3xl sm:text-4xl bg-white p-2.5 rounded-2xl border-2 border-amber-300 shadow-sm shrink-0">
+                            🍍
+                        </div>
+                        <div class="flex-grow">
+                            <p id="questionText" class="font-bold text-slate-800 text-base sm:text-xl leading-relaxed">
+                                Memuat pertanyaan...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pilihan Ganda A, B, C, D -->
+                <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 mb-5">
+                    <!-- Tombol opsi dirender oleh JavaScript -->
+                </div>
+
+                <!-- Kotak Penjelasan Setelah Menjawab -->
+                <div id="feedbackBox" class="hidden rounded-2xl p-4 mb-5 border-2 transition-all">
+                    <div class="flex items-start gap-3">
+                        <span id="feedbackIcon" class="text-2xl">🎉</span>
+                        <div>
+                            <h4 id="feedbackTitle" class="font-display font-bold text-base">Hebat! Jawabanmu Benar!</h4>
+                            <p id="feedbackExplanation" class="text-xs sm:text-sm mt-0.5 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigasi Bawah -->
+                <div class="flex items-center justify-between gap-3 pt-2 border-t-2 border-amber-100">
+                    <button id="prevBtn" onclick="prevQuestion()" class="bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 font-bold text-sm px-4 py-2.5 rounded-2xl border-2 border-slate-300 transition cursor-pointer">
+                        ⬅️ Sebelumnya
+                    </button>
+
+                    <button id="nextBtn" onclick="nextQuestion()" class="btn-royal bg-amber-500 hover:bg-amber-600 text-white font-display font-bold text-sm sm:text-base px-6 py-2.5 rounded-2xl flex items-center gap-2 cursor-pointer">
+                        <span id="nextBtnText">Soal Berikutnya ➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. LAYAR HASIL AKHIR (RESULT SCREEN) -->
+        <section id="resultScreen" class="hidden w-full max-w-2xl bg-white/95 backdrop-blur-md rounded-3xl border-4 border-amber-400 shadow-2xl p-6 sm:p-8 text-center">
+            <div class="inline-block animate-float mb-2">
+                <span class="text-6xl">👑</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-amber-600 mb-1">
+                Sertifikat Kerajaan Nanas
+            </h2>
+            <p class="text-slate-600 text-sm mb-4">
+                Selamat menyelesaikan ujian, <strong id="resultPlayerName" class="text-emerald-700 text-base">Ksatria Nanas</strong>!
+            </p>
+
+            <!-- Papan Nilai Utama -->
+            <div class="pineapple-pattern rounded-3xl border-3 border-amber-400 p-5 mb-5 shadow-inner">
+                <span id="rankBadge" class="inline-block bg-amber-500 text-white font-display font-bold text-xs sm:text-sm px-4 py-1 rounded-full shadow mb-2">
+                    🏆 Raja / Ratu Nanas Jenius
+                </span>
+                <div class="font-display text-5xl sm:text-6xl font-extrabold text-amber-600 drop-shadow-sm my-1">
+                    <span id="finalScore100">100</span>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-slate-700">
+                    Benar <span id="finalCorrectCount" class="text-emerald-600 font-extrabold">60</span> dari <span id="finalTotalCount">60</span> soal
+                </p>
+            </div>
+
+            <!-- Rincian Nilai Per Materi -->
+            <div class="text-left mb-6">
+                <h3 class="font-display font-bold text-sm text-slate-700 mb-2.5">📊 Rincian Kemampuan Per Materi:</h3>
+                <div id="topicBreakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <!-- Diisi oleh JS -->
+                </div>
+            </div>
+
+            <!-- Tombol Aksi Akhir -->
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button onclick="reviewAnswers()" class="bg-sky-500 hover:bg-sky-600 text-white font-display font-bold py-3 px-5 rounded-2xl shadow-md transition cursor-pointer">
+                    🔍 Lihat Pembahasan Soal
+                </button>
+                <button onclick="restartSameMode()" class="btn-green-royal bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold py-3 px-6 rounded-2xl cursor-pointer">
+                    🔄 Main Lagi (Acak Ulang)
+                </button>
+                <button onclick="goHome()" class="bg-amber-100 hover:bg-amber-200 text-amber-800 border-2 border-amber-300 font-display font-bold py-3 px-5 rounded-2xl transition cursor-pointer">
+                    🏠 Menu Utama
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Peta Nomor Soal -->
+    <div id="mapModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border-4 border-amber-400 max-w-lg w-full p-5 shadow-2xl">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b-2 border-amber-100">
+                <h3 class="font-display font-bold text-lg text-amber-700">🗺️ Peta 60 Gerbang Soal</h3>
+                <button onclick="toggleMapModal()" class="bg-rose-100 text-rose-600 font-bold w-8 h-8 rounded-full hover:bg-rose-200 cursor-pointer">✕</button>
+            </div>
+            <div class="flex items-center gap-4 text-xs font-bold mb-3 text-slate-600">
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Benar</span>
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Salah</span>
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-300 inline-block"></span> Aktif</span>
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Belum</span>
+            </div>
+            <div id="mapGrid" class="grid grid-cols-6 sm:grid-cols-10 gap-1.5 max-h-64 overflow-y-auto p-1">
+                <!-- Nomor soal dirender oleh JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Kembali ke Beranda (Pengganti confirm()) -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border-4 border-amber-400 max-w-sm w-full p-6 text-center shadow-2xl">
+            <div class="text-4xl mb-2">🍍❓</div>
+            <h3 class="font-display font-bold text-lg text-slate-800 mb-1">Kembali ke Beranda?</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mb-5">Progres kuis saat ini akan diulang dari awal jika kamu keluar.</p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="closeConfirmModal()" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2.5 rounded-2xl cursor-pointer">
+                    Batal
+                </button>
+                <button onclick="goHome()" class="flex-1 bg-rose-500 hover:bg-rose-600 text-white font-bold py-2.5 rounded-2xl cursor-pointer">
+                    Ya, Keluar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="relative z-10 text-center py-2 text-xs font-bold text-emerald-950/80">
+        🍍 Kerajaan Nanas • Bank Soal ASAS Bahasa Inggris Kelas 5 SD (60 Soal)
+    </footer>
+
+    <script>
+        // =========================================================================
+        // BANK 60 SOAL ASAS BAHASA INGGRIS KELAS 5 SD (4 MATERI x 15 SOAL = 60 SOAL)
+        // Setiap soal memiliki: topic, emoji, q (pertanyaan), options (4 pilihan),
+        // answer (teks jawaban benar - akan diacak posisinya ke A/B/C/D saat main),
+        // dan explanation (penjelasan singkat untuk belajar siswa).
+        // =========================================================================
+        const RAW_QUESTIONS = [
+            // ---------------------------------------------------------------------
+            // MATERI 1: PRICE OF THINGS / HARGA BARANG (15 SOAL)
+            // ---------------------------------------------------------------------
+            {
+                topic: "Price of Things",
+                emoji: "💰",
+                q: "A bowl of meatballs (bakso) costs Rp 12.000. How do you say 'Rp 12.000' in English?",
+                options: ["Twelve thousand rupiahs", "Twenty thousand rupiahs", "Two thousand rupiahs", "Twelve hundred rupiahs"],
+                answer: "Twelve thousand rupiahs",
+                explanation: "12.000 dalam bahasa Inggris adalah 'twelve thousand' (dua belas ribu)."
+            },
+            {
+                topic: "Price of Things",
+                emoji: "🏷️",
+                q: "Rina: '______ is this pineapple juice?' — Seller: 'It is five thousand rupiahs.'",
+                options: ["How much", "How many", "What time", "Where"],
+                answer: "How much",
+                explanation: "Untuk menanyakan harga suatu benda, kita menggunakan kata tanya 'How much'."
+            },
+            {
+                topic: "Price of Things",
+                emoji: "💵",
+                q: "The price of a pencil is 'two thousand and five hundred rupiahs'. Which number is it?",
+                options: ["Rp 2.500", "Rp 25.000", "Rp 2.050", "Rp 5.200"],
+                answer: "Rp 2.500",
+                explanation: "Two thousand (2.000) + five hundred (500) = Rp 2.500."
+            },
+            {
+                topic: "Price of Things",
+                emoji: "🍜",
+                q: "A plate of fried rice is Rp 15.000 and a glass of iced tea is Rp 4.000. How much are they altogether?",
+                options: ["Nineteen thousand rupiahs", "Ninety thousand rupiahs", "Nine thousand rupiahs", "Fifteen thousand rupiahs"],
+                answer: "Nineteen thousand rupiahs",
+                explanation: "Rp 15.000 + Rp 4.000 = Rp 19.000 (Nineteen thousand rupiahs)."
+            },
+            {
+                topic: "Price of Things",
+                emoji: "📚",
+                q: "How do you write 'Rp 50.000' in English?",
+                options: ["Fifty thousand rupiahs", "Fifteen thousand rupiahs", "Five thousand rupiahs", "Five hundred rupiahs"],
+                answer: "Fifty thousand rupiahs",
+                explanation: "50.000 = Fifty thousand. Jangan tertukar dengan Fifteen (15)!"
+            },
+            {
+                topic: "Price of Things",
+                emoji: "🍬",
+                q: "One candy is 'five hundred rupiahs'. How much is it in numbers?",
+                options: ["Rp 500", "Rp 5.000", "Rp 50.000", "Rp 50"],
+                answer: "Rp 500",
+                explanation: "Five hundred artinya lima ratus (Rp 500)."
+            },
+            {
+                topic: "Price of Things",
+                emoji: "🎒",
+                q: "The school bag costs Rp 85.000. It is ______.",
+                options: ["eighty-five thousand rupiahs", "eighteen thousand rupiahs", "fifty-eight thousand rupiahs", "eighty-five hundred rupiahs"],
+                answer: "eighty-five thousand rupiahs",
+                explanation: "85.000 dibaca eighty-five thousand rupiahs."
+            },
+            {
+                topic: "Price of Things",
+                emoji: "🛒",
+                q: "Budi buys two notebooks. One notebook is Rp 3.500. How much must Budi pay?",
+                options: ["Seven thousand rupiahs", "Six thousand rupiahs", "Three thousand rupiahs", "Seventy thousand rupiahs"],
+                answer: "Seven thousand rupiahs",
+                explanation: "2 x Rp 3.500 = Rp 7.000 (Seven thousand rupiahs)."
+            },
+            {
+                topic: "Price of Things",
+                emoji: "💎",
+                q: "A golden crown costs Rp 100.000. '100.000' in English is ______.",
+                options: ["one hundred thousand", "one thousand", "ten thousand", "one million"],
+                answer: "one hundred thousand",
+                explanation: "100.000 adalah seratus ribu = one hundred thousand."
+            },
+            {
+                topic: "Price of Things",
+                emoji: "🍌",
+                q: "Seller: 'Can I help you?' — Siti: 'Yes, I want to buy a kilo of bananas. ______ do they cost?'",
+                options: ["How much", "Who", "Which", "How old"],
+                answer: "How much",
+                explanation: "'How much do they cost?' artinya 'Berapa harganya?'."
+            },
+            {
+                topic: "Price of Things",
+                emoji: "👟",
+                q: "The shoes are Rp 90.000, while the socks are Rp 10.000. The shoes are ______ than the socks.",
+                options: ["more expensive", "cheaper", "smaller", "shorter"],
+                answer: "more expensive",
+                explanation: "Rp 90.000 lebih mahal (more expensive) daripada Rp 10.000."
+            },
+            {
+                topic: "Price of Things",
+                emoji: "🥤",
+                q: "A bottle of mineral water is Rp 3.000. It is very ______.",
+                options: ["cheap", "expensive", "heavy", "tall"],
+                answer: "cheap",
+                explanation: "Rp 3.000 tergolong murah (cheap)."
+            },
+            {
+                topic: "Price of Things",
+                emoji: "🍍",
+                q: "In Pineapple Kingdom, 1 sweet pineapple is 'seven thousand and two hundred rupiahs'. That is ______.",
+                options: ["Rp 7.200", "Rp 72.000", "Rp 7.020", "Rp 2.700"],
+                answer: "Rp 7.200",
+                explanation: "Seven thousand (7.000) + two hundred (200) = Rp 7.200."
+            },
+            {
+                topic: "Price of Things",
+                emoji: "🧾",
+                q: "Edo has Rp 20.000. He buys a burger for Rp 14.000. How much is his change (kembalian)?",
+                options: ["Six thousand rupiahs", "Four thousand rupiahs", "Sixteen thousand rupiahs", "Ten thousand rupiahs"],
+                answer: "Six thousand rupiahs",
+                explanation: "Rp 20.000 - Rp 14.000 = Rp 6.000 (Six thousand rupiahs)."
+            },
+            {
+                topic: "Price of Things",
+                emoji: "🍞",
+                q: "How do you say 'Rp 43.000' in English?",
+                options: ["Forty-three thousand rupiahs", "Thirty-four thousand rupiahs", "Fourteen thousand rupiahs", "Forty-three hundred rupiahs"],
+                answer: "Forty-three thousand rupiahs",
+                explanation: "43.000 dibaca forty-three thousand rupiahs."
+            },
+
+            // ---------------------------------------------------------------------
+            // MATERI 2: HEALTH PROBLEMS / MASALAH KESEHATAN (15 SOAL)
+            // ---------------------------------------------------------------------
+            {
+                topic: "Health Problems",
+                emoji: "🤕",
+                q: "Andi holds his head because it hurts very much. He has a ______.",
+                options: ["headache", "stomachache", "toothache", "backache"],
+                answer: "headache",
+                explanation: "Sakit kepala dalam bahasa Inggris adalah 'headache'."
+            },
+            {
+                topic: "Health Problems",
+                emoji: "🦷",
+                q: "Siti eats too many candies and now her tooth hurts. She has a ______.",
+                options: ["toothache", "earache", "fever", "cough"],
+                answer: "toothache",
+                explanation: "Sakit gigi dalam bahasa Inggris disebut 'toothache'."
+            },
+            {
+                topic: "Health Problems",
+                emoji: "🤢",
+                q: "Budi ate spicy food this morning. Now his belly hurts. He has a ______.",
+                options: ["stomachache", "headache", "sore throat", "cold"],
+                answer: "stomachache",
+                explanation: "Sakit perut dalam bahasa Inggris adalah 'stomachache'."
+            },
+            {
+                topic: "Health Problems",
+                emoji: "🤒",
+                q: "Dayu's body temperature is 39°C. Her body feels very hot. She has a ______.",
+                options: ["fever", "toothache", "backache", "broken leg"],
+                answer: "fever",
+                explanation: "Suhu tubuh panas/demam disebut 'fever'."
+            },
+            {
+                topic: "Health Problems",
+                emoji: "😷",
+                q: "Doctor: '______ with you, Edo?' — Edo: 'I have a cough and flu, Doctor.'",
+                options: ["What is the matter", "How much is it", "Where do you live", "What are you wearing"],
+                answer: "What is the matter",
+                explanation: "'What is the matter with you?' digunakan untuk menanyakan keluhan sakit seseorang."
+            },
+            {
+                topic: "Health Problems",
+                emoji: "🗣️",
+                q: "Lani cannot speak loudly because her throat hurts when swallowing. She has a ______.",
+                options: ["sore throat", "earache", "stomachache", "headache"],
+                answer: "sore throat",
+                explanation: "Sakit tenggorokan dalam bahasa Inggris adalah 'sore throat'."
+            },
+            {
+                topic: "Health Problems",
+                emoji: "🏥",
+                q: "Rina has a terrible toothache. Where should she go?",
+                options: ["To the dentist", "To the post office", "To the bakery", "To the library"],
+                answer: "To the dentist",
+                explanation: "Jika sakit gigi (toothache), kita harus pergi ke dokter gigi (dentist)."
+            },
+            {
+                topic: "Health Problems",
+                emoji: "👂",
+                q: "Udin's ear is painful after swimming. He suffers from an ______.",
+                options: ["earache", "eyestrain", "toothache", "fever"],
+                answer: "earache",
+                explanation: "Sakit telinga disebut 'earache' (ear = telinga, ache = sakit)."
+            },
+            {
+                topic: "Health Problems",
+                emoji: "🤧",
+                q: "Ayu is sneezing and has a runny nose. She catches a ______.",
+                options: ["cold", "backache", "toothache", "stomachache"],
+                answer: "cold",
+                explanation: "Bersin-bersin dan hidung meler adalah gejala pilek/masuk angin ('cold' atau 'flu')."
+            },
+            {
+                topic: "Health Problems",
+                emoji: "😮‍💨",
+                q: "Grandpa is coughing loudly ('Uhuk-uhuk!'). He has a ______.",
+                options: ["cough", "fever", "toothache", "headache"],
+                answer: "cough",
+                explanation: "Batuk dalam bahasa Inggris disebut 'cough'."
+            },
+            {
+                topic: "Health Problems",
+                emoji: "🛌",
+                q: "You look very tired and have a fever. You should ______ in bed.",
+                options: ["take a rest", "play football", "eat ice cream", "run fast"],
+                answer: "take a rest",
+                explanation: "Jika sedang demam, sebaiknya beristirahat ('take a rest')."
+            },
+            {
+                topic: "Health Problems",
+                emoji: "🏋️",
+                q: "Mr. Ahmad lifted a heavy box yesterday. Now his back hurts. He has a ______.",
+                options: ["backache", "headache", "earache", "sore eyes"],
+                answer: "backache",
+                explanation: "Sakit punggung disebut 'backache'."
+            },
+            {
+                topic: "Health Problems",
+                emoji: "💊",
+                q: "What is the Indonesian meaning of 'stomachache'?",
+                options: ["Sakit perut", "Sakit kepala", "Sakit gigi", "Sakit telinga"],
+                answer: "Sakit perut",
+                explanation: "Stomach = perut, ache = nyeri/sakit. Jadi stomachache = sakit perut."
+            },
+            {
+                topic: "Health Problems",
+                emoji: "👀",
+                q: "Tono plays video games for 6 hours without resting. Now his eyes are red. He has ______.",
+                options: ["sore eyes", "toothache", "stomachache", "cough"],
+                answer: "sore eyes",
+                explanation: "Mata perih/merah disebut 'sore eyes'."
+            },
+            {
+                topic: "Health Problems",
+                emoji: "🩺",
+                q: "Nurse: 'Are you okay?' — Beni: 'No, I am not. I feel dizzy (pusing). I have a ______.'",
+                options: ["headache", "toothache", "backache", "cough"],
+                answer: "headache",
+                explanation: "Merasa pusing dan sakit di kepala berhubungan dengan 'headache'."
+            },
+
+            // ---------------------------------------------------------------------
+            // MATERI 3: TYPES OF CLOTHES / JENIS-JENIS PAKAIAN (15 SOAL)
+            // ---------------------------------------------------------------------
+            {
+                topic: "Types of Clothes",
+                emoji: "🏫",
+                q: "Indonesian elementary students wear a white shirt and red ______ on Monday.",
+                options: ["shorts / skirt", "raincoat", "pajamas", "swimsuit"],
+                answer: "shorts / skirt",
+                explanation: "Seragam SD hari Senin adalah kemeja putih dengan celana pendek (shorts) atau rok (skirt) merah."
+            },
+            {
+                topic: "Types of Clothes",
+                emoji: "🌧️",
+                q: "It is raining heavily outside. Don't forget to wear your ______!",
+                options: ["raincoat", "sunglasses", "shorts", "singlet"],
+                answer: "raincoat",
+                explanation: "Saat hujan (raining), kita memakai jas hujan ('raincoat')."
+            },
+            {
+                topic: "Types of Clothes",
+                emoji: "👕",
+                q: "What is 'kaos oblong' in English?",
+                options: ["T-shirt", "Shirt", "Jacket", "Trousers"],
+                answer: "T-shirt",
+                explanation: "Kaos oblong disebut 'T-shirt', sedangkan kemeja berkerah disebut 'shirt'."
+            },
+            {
+                topic: "Types of Clothes",
+                emoji: "👗",
+                q: "Princess Pineapple is wearing a beautiful yellow ______ at the royal party.",
+                options: ["dress", "tie", "cap", "socks"],
+                answer: "dress",
+                explanation: "Gaun pesta dalam bahasa Inggris disebut 'dress'."
+            },
+            {
+                topic: "Types of Clothes",
+                emoji: "❄️",
+                q: "The weather is very cold in the mountains. We need to wear a thick ______.",
+                options: ["jacket / sweater", "shorts", "T-shirt", "sandals"],
+                answer: "jacket / sweater",
+                explanation: "Saat cuaca dingin (cold), kita memakai jaket atau sweter ('jacket / sweater')."
+            },
+            {
+                topic: "Types of Clothes",
+                emoji: "🧦",
+                q: "Before putting on our shoes, we always wear a pair of ______ on our feet.",
+                options: ["socks", "gloves", "hats", "belts"],
+                answer: "socks",
+                explanation: "Kaus kaki yang dipakai sebelum sepatu disebut 'socks'."
+            },
+            {
+                topic: "Types of Clothes",
+                emoji: "👖",
+                q: "Father wears a formal shirt and long ______ to his office.",
+                options: ["trousers", "skirt", "dress", "pajamas"],
+                answer: "trousers",
+                explanation: "Celana panjang dalam bahasa Inggris adalah 'trousers' (atau pants)."
+            },
+            {
+                topic: "Types of Clothes",
+                emoji: "👔",
+                q: "Budi wears a red ______ around his neck for the flag ceremony.",
+                options: ["tie", "belt", "hat", "scarf"],
+                answer: "tie",
+                explanation: "Dasi yang melingkar di leher saat upacara disebut 'tie'."
+            },
+            {
+                topic: "Types of Clothes",
+                emoji: "🧢",
+                q: "The sun is very bright. Edo wears a ______ on his head.",
+                options: ["cap", "shoe", "sock", "skirt"],
+                answer: "cap",
+                explanation: "Topi bertudung depan disebut 'cap' (atau topi umum 'hat')."
+            },
+            {
+                topic: "Types of Clothes",
+                emoji: "🛌",
+                q: "Before going to sleep at night, we change our clothes into ______.",
+                options: ["pajamas", "uniform", "raincoat", "jacket"],
+                answer: "pajamas",
+                explanation: "Baju tidur disebut 'pajamas'."
+            },
+            {
+                topic: "Types of Clothes",
+                emoji: "🥋",
+                q: "My trousers are a bit loose. I need a ______ around my waist.",
+                options: ["belt", "tie", "necklace", "watch"],
+                answer: "belt",
+                explanation: "Ikat pinggang disebut 'belt'."
+            },
+            {
+                topic: "Types of Clothes",
+                emoji: "👚",
+                q: "What is the Indonesian meaning of 'skirt'?",
+                options: ["Rok", "Kemeja", "Celana pendek", "Topi"],
+                answer: "Rok",
+                explanation: "'Skirt' artinya rok, sedangkan 'shirt' artinya kemeja."
+            },
+            {
+                topic: "Types of Clothes",
+                emoji: "👟",
+                q: "We wear ______ on our feet when we go jogging or play sports.",
+                options: ["sneakers / shoes", "hats", "gloves", "ties"],
+                answer: "sneakers / shoes",
+                explanation: "Sepatu olahraga disebut 'sneakers' atau 'shoes'."
+            },
+            {
+                topic: "Types of Clothes",
+                emoji: "🧥",
+                q: "A formal shirt has buttons in the front and a collar. In English, it is a ______.",
+                options: ["shirt", "skirt", "T-shirt", "shorts"],
+                answer: "shirt",
+                explanation: "Kemeja berkancing dan berkerah adalah 'shirt'."
+            },
+            {
+                topic: "Types of Clothes",
+                emoji: "🧣",
+                q: "Dayu is ______ a pink blouse and a blue skirt today.",
+                options: ["wearing", "eating", "drinking", "reading"],
+                answer: "wearing",
+                explanation: "Kata kerja memakai pakaian adalah 'wearing' (wear)."
+            },
+
+            // ---------------------------------------------------------------------
+            // MATERI 4: PARTS OF THE BODY & FUNCTIONS / TUBUH & FUNGSINYA (15 SOAL)
+            // ---------------------------------------------------------------------
+            {
+                topic: "Parts of the Body",
+                emoji: "👀",
+                q: "We use our ______ to see the beautiful Pineapple Castle.",
+                options: ["eyes", "ears", "nose", "mouth"],
+                answer: "eyes",
+                explanation: "Kita menggunakan mata ('eyes') untuk melihat (see)."
+            },
+            {
+                topic: "Parts of the Body",
+                emoji: "👃",
+                q: "We use our ______ to smell the sweet aroma of fresh pineapples.",
+                options: ["nose", "ears", "hands", "knees"],
+                answer: "nose",
+                explanation: "Kita menggunakan hidung ('nose') untuk mencium bau/aroma (smell)."
+            },
+            {
+                topic: "Parts of the Body",
+                emoji: "👂",
+                q: "We use our ______ to listen to music and hear our teacher's voice.",
+                options: ["ears", "eyes", "teeth", "fingers"],
+                answer: "ears",
+                explanation: "Kita menggunakan telinga ('ears') untuk mendengar (listen / hear)."
+            },
+            {
+                topic: "Parts of the Body",
+                emoji: "🦷",
+                q: "We use our ______ to bite and chew food in our mouth.",
+                options: ["teeth", "hair", "shoulders", "toes"],
+                answer: "teeth",
+                explanation: "Kita menggunakan gigi ('teeth') untuk menggigit dan mengunyah (chew) makanan."
+            },
+            {
+                topic: "Parts of the Body",
+                emoji: "🦵",
+                q: "Budi uses his ______ to walk, run, and kick the ball.",
+                options: ["legs and feet", "hands and arms", "eyes and nose", "ears and hair"],
+                answer: "legs and feet",
+                explanation: "Kita menggunakan kaki ('legs and feet') untuk berjalan, berlari, dan menendang bola."
+            },
+            {
+                topic: "Parts of the Body",
+                emoji: "✍️",
+                q: "Siti uses her ______ to write a letter and hold a pencil.",
+                options: ["hand", "foot", "knee", "neck"],
+                answer: "hand",
+                explanation: "Kita menggunakan tangan ('hand') untuk menulis dan memegang pensil."
+            },
+            {
+                topic: "Parts of the Body",
+                emoji: "👅",
+                q: "We use our ______ to taste sweet, sour, salty, and bitter food.",
+                options: ["tongue", "nose", "eyebrow", "chin"],
+                answer: "tongue",
+                explanation: "Lidah ('tongue') berfungsi untuk mengecap rasa makanan (taste)."
+            },
+            {
+                topic: "Parts of the Body",
+                emoji: "🗣️",
+                q: "We use our ______ to speak, sing, and eat.",
+                options: ["mouth", "nose", "ears", "forehead"],
+                answer: "mouth",
+                explanation: "Mulut ('mouth') digunakan untuk berbicara, bernyanyi, dan makan."
+            },
+            {
+                topic: "Parts of the Body",
+                emoji: "🖐️",
+                q: "How many fingers do we have on both of our hands?",
+                options: ["Ten fingers", "Five fingers", "Two fingers", "Twenty fingers"],
+                answer: "Ten fingers",
+                explanation: "Pada kedua tangan, kita memiliki sepuluh jari ('ten fingers')."
+            },
+            {
+                topic: "Parts of the Body",
+                emoji: "👑",
+                q: "The King of Pineapple wears a golden crown on his ______.",
+                options: ["head", "foot", "stomach", "knee"],
+                answer: "head",
+                explanation: "Mahkota dipakai di atas kepala ('head')."
+            },
+            {
+                topic: "Parts of the Body",
+                emoji: "🧣",
+                q: "The part of the body between the head and the shoulders is the ______.",
+                options: ["neck", "knee", "ankle", "elbow"],
+                answer: "neck",
+                explanation: "Bagian tubuh di antara kepala dan bahu adalah leher ('neck')."
+            },
+            {
+                topic: "Parts of the Body",
+                emoji: "🎵",
+                q: "Complete the famous English song: 'Head, shoulders, ______ and toes!'",
+                options: ["knees", "hands", "ears", "nose"],
+                answer: "knees",
+                explanation: "Lirik lagu anak bahasa Inggris: 'Head, shoulders, knees and toes' (kepala, pundak, lutut, kaki)."
+            },
+            {
+                topic: "Parts of the Body",
+                emoji: "👏",
+                q: "When we are happy, we clap our ______ together.",
+                options: ["hands", "feet", "eyes", "ears"],
+                answer: "hands",
+                explanation: "Bertepuk tangan = 'clap our hands'."
+            },
+            {
+                topic: "Parts of the Body",
+                emoji: "💇‍♀️",
+                q: "Lani combs her long black ______ every morning before going to school.",
+                options: ["hair", "teeth", "nose", "neck"],
+                answer: "hair",
+                explanation: "Lani menyisir rambutnya ('hair') setiap pagi."
+            },
+            {
+                topic: "Parts of the Body",
+                emoji: "💪",
+                q: "What is the function of our eyes?",
+                options: ["To see", "To smell", "To hear", "To chew"],
+                answer: "To see",
+                explanation: "Fungsi mata (eyes) adalah untuk melihat ('To see')."
+            }
+        ];
+
+        // =========================================================================
+        // STATE & KONFIGURASI PERMAINAN
+        // =========================================================================
+        let quizQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = []; // Menyimpan indeks pilihan yang diklik user (null jika belum)
+        let playerName = "Ksatria Nanas";
+        let selectedTopic = "ALL";
+        let selectedOrder = "SHUFFLE_BOTH";
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        // =========================================================================
+        // EFEK SUARA (WEB AUDIO API - TANPA URL EKSTERNAL)
+        // =========================================================================
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(freq, type, duration, delay = 0) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + duration);
+            } catch (e) {}
+        }
+
+        function playSoundCorrect() {
+            playTone(523.25, 'sine', 0.15, 0);      // C5
+            playTone(659.25, 'sine', 0.15, 0.1);    // E5
+            playTone(783.99, 'sine', 0.25, 0.2);    // G5
+        }
+
+        function playSoundWrong() {
+            playTone(250, 'triangle', 0.2, 0);
+            playTone(190, 'triangle', 0.3, 0.15);
+        }
+
+        function playSoundClick() {
+            playTone(440, 'sine', 0.07, 0);
+        }
+
+        function playSoundVictory() {
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((n, idx) => playTone(n, 'sine', 0.25, idx * 0.12));
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) playSoundClick();
+        }
+
+        // =========================================================================
+        // ALGORITMA PENGACAKAN (FISHER-YATES SHUFFLE)
+        // Menjamin pilihan ganda A, B, C, D teracak merata & tidak menumpuk di A saja!
+        // =========================================================================
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function prepareQuizData() {
+            // 1. Filter berdasarkan topik yang dipilih
+            let filtered = selectedTopic === "ALL"
+                ? [...RAW_QUESTIONS]
+                : RAW_QUESTIONS.filter(item => item.topic === selectedTopic);
+
+            // 2. Acak urutan soal jika mode SHUFFLE_BOTH dipilih
+            if (selectedOrder === "SHUFFLE_BOTH") {
+                filtered = shuffleArray(filtered);
+            }
+
+            // 3. Acak posisi pilihan ganda (A, B, C, D) pada SETIAP soal!
+            quizQuestions = filtered.map((item) => {
+                const shuffledOptions = shuffleArray(item.options);
+                const correctIndex = shuffledOptions.indexOf(item.answer);
+                return {
+                    ...item,
+                    shuffledOptions,
+                    correctIndex
+                };
+            });
+
+            userAnswers = new Array(quizQuestions.length).fill(null);
+            currentIndex = 0;
+        }
+
+        // =========================================================================
+        // NAVIGASI LAYAR & LOGIKA KUIS
+        // =========================================================================
+        function startQuiz() {
+            playSoundClick();
+            const nameVal = document.getElementById('playerNameInput').value.trim();
+            playerName = nameVal || "Ksatria Nanas";
+            selectedTopic = document.getElementById('topicSelect').value;
+            selectedOrder = document.getElementById('orderSelect').value;
+
+            prepareQuizData();
+
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            document.getElementById('homeBtn').classList.remove('hidden');
+
+            document.getElementById('totalQNum').textContent = quizQuestions.length;
+            stopConfetti();
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const qData = quizQuestions[currentIndex];
+            const answeredIdx = userAnswers[currentIndex];
+            const isAnswered = answeredIdx !== null;
+
+            // Update Header Status
+            document.getElementById('currentQNum').textContent = currentIndex + 1;
+            document.getElementById('questionEmoji').textContent = qData.emoji;
+            document.getElementById('questionText').textContent = `${currentIndex + 1}. ${qData.q}`;
+
+            // Badge Topik
+            const topicIcons = {
+                "Price of Things": "💰 Price of Things",
+                "Health Problems": "🩺 Health Problems",
+                "Types of Clothes": "👕 Types of Clothes",
+                "Parts of the Body": "👀 Parts of the Body"
+            };
+            document.getElementById('topicBadge').textContent = topicIcons[qData.topic] || qData.topic;
+
+            // Update Skor Benar & Progress Bar
+            const correctSoFar = userAnswers.reduce((acc, ans, idx) => {
+                return ans === quizQuestions[idx].correctIndex ? acc + 1 : acc;
+            }, 0);
+            document.getElementById('correctCountBadge').textContent = correctSoFar;
+
+            const progressPercent = ((currentIndex + 1) / quizQuestions.length) * 100;
+            document.getElementById('progressBar').style.width = `${progressPercent}%`;
+
+            // Render 4 Tombol Pilihan Ganda (A, B, C, D)
+            const letters = ['A', 'B', 'C', 'D'];
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            qData.shuffledOptions.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.disabled = isAnswered;
+
+                let stateClass = "bg-white border-slate-300 text-slate-800";
+                let badgeClass = "bg-amber-100 text-amber-800 border-amber-300";
+                let statusIcon = "";
+
+                if (isAnswered) {
+                    if (idx === qData.correctIndex) {
+                        stateClass = "option-correct";
+                        badgeClass = "bg-white/25 text-white border-white/40";
+                        statusIcon = "✅";
+                    } else if (idx === answeredIdx) {
+                        stateClass = "option-wrong";
+                        badgeClass = "bg-white/25 text-white border-white/40";
+                        statusIcon = "❌";
+                    } else {
+                        stateClass = "bg-slate-50 border-slate-200 text-slate-400 opacity-75";
+                    }
+                }
+
+                btn.className = `option-card w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 flex items-center justify-between gap-3 cursor-pointer ${stateClass}`;
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border-2 flex items-center justify-center font-display font-bold text-sm sm:text-base shrink-0 ${badgeClass}">
+                            ${letters[idx]}
+                        </span>
+                        <span class="font-bold text-sm sm:text-base leading-snug">${optText}</span>
+                    </div>
+                    <span class="text-lg shrink-0">${statusIcon}</span>
+                `;
+
+                btn.onclick = () => selectAnswer(idx);
+                optionsContainer.appendChild(btn);
+            });
+
+            // Kotak Penjelasan / Feedback
+            const feedbackBox = document.getElementById('feedbackBox');
+            if (isAnswered) {
+                const isCorrect = answeredIdx === qData.correctIndex;
+                feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'text-emerald-900', 'bg-rose-50', 'border-rose-400', 'text-rose-900');
+
+                if (isCorrect) {
+                    feedbackBox.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-900');
+                    document.getElementById('feedbackIcon').textContent = '🎉';
+                    document.getElementById('feedbackTitle').textContent = 'Mantap! Jawabanmu Benar (+1 Nanas)';
+                } else {
+                    const rightLetter = letters[qData.correctIndex];
+                    feedbackBox.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-900');
+                    document.getElementById('feedbackIcon').textContent = '💡';
+                    document.getElementById('feedbackTitle').textContent = `Ups, kurang tepat! Jawaban yang benar adalah ${rightLetter}. ${qData.answer}`;
+                }
+                document.getElementById('feedbackExplanation').textContent = qData.explanation;
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+
+            // Tombol Navigasi Sebelumnya & Berikutnya
+            document.getElementById('prevBtn').disabled = currentIndex === 0;
+            const nextBtnText = document.getElementById('nextBtnText');
+            if (currentIndex === quizQuestions.length - 1) {
+                nextBtnText.textContent = '🏆 Selesai & Lihat Nilai';
+            } else {
+                nextBtnText.textContent = 'Soal Berikutnya ➡️';
+            }
+        }
+
+        function selectAnswer(chosenIndex) {
+            if (userAnswers[currentIndex] !== null) return;
+            userAnswers[currentIndex] = chosenIndex;
+
+            const isCorrect = chosenIndex === quizQuestions[currentIndex].correctIndex;
+            if (isCorrect) {
+                playSoundCorrect();
+            } else {
+                playSoundWrong();
+            }
+            renderQuestion();
+        }
+
+        function nextQuestion() {
+            playSoundClick();
+            if (currentIndex < quizQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function prevQuestion() {
+            playSoundClick();
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        // =========================================================================
+        // PETA NOMOR SOAL (MODAL NAVIGATOR)
+        // =========================================================================
+        function toggleMapModal() {
+            playSoundClick();
+            const modal = document.getElementById('mapModal');
+            if (modal.classList.contains('hidden')) {
+                renderMapGrid();
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function renderMapGrid() {
+            const grid = document.getElementById('mapGrid');
+            grid.innerHTML = '';
+            quizQuestions.forEach((q, idx) => {
+                const ans = userAnswers[idx];
+                const btn = document.createElement('button');
+                let colorClass = 'bg-slate-100 text-slate-700 border-slate-300';
+
+                if (ans !== null) {
+                    colorClass = ans === q.correctIndex
+                        ? 'bg-emerald-500 text-white border-emerald-600'
+                        : 'bg-rose-500 text-white border-rose-600';
+                }
+                if (idx === currentIndex) {
+                    colorClass += ' ring-2 ring-amber-500 ring-offset-1 font-extrabold';
+                }
+
+                btn.className = `py-1.5 rounded-xl border text-xs font-bold transition hover:scale-105 cursor-pointer ${colorClass}`;
+                btn.textContent = idx + 1;
+                btn.onclick = () => {
+                    currentIndex = idx;
+                    toggleMapModal();
+                    renderQuestion();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        // =========================================================================
+        // LAYAR HASIL AKHIR & SERTIFIKAT
+        // =========================================================================
+        function showResults() {
+            playSoundVictory();
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+
+            const total = quizQuestions.length;
+            let totalCorrect = 0;
+
+            // Hitung per topik
+            const stats = {
+                "Price of Things": { correct: 0, total: 0, icon: "💰" },
+                "Health Problems": { correct: 0, total: 0, icon: "🩺" },
+                "Types of Clothes": { correct: 0, total: 0, icon: "👕" },
+                "Parts of the Body": { correct: 0, total: 0, icon: "👀" }
+            };
+
+            quizQuestions.forEach((q, idx) => {
+                if (stats[q.topic]) stats[q.topic].total++;
+                if (userAnswers[idx] === q.correctIndex) {
+                    totalCorrect++;
+                    if (stats[q.topic]) stats[q.topic].correct++;
+                }
+            });
+
+            const score100 = Math.round((totalCorrect / total) * 100);
+
+            document.getElementById('resultPlayerName').textContent = playerName;
+            document.getElementById('finalScore100').textContent = score100;
+            document.getElementById('finalCorrectCount').textContent = totalCorrect;
+            document.getElementById('finalTotalCount').textContent = total;
+
+            // Gelar Kerajaan Nanas
+            let rankTitle = "🌱 Penjelajah Nanas Semangat";
+            if (score100 >= 90) rankTitle = "👑 Raja / Ratu Nanas Jenius";
+            else if (score100 >= 75) rankTitle = "⚔️ Ksatria Utama Kerajaan Nanas";
+            else if (score100 >= 60) rankTitle = "🛡️ Penjaga Kastil Nanas Hebat";
+            document.getElementById('rankBadge').textContent = rankTitle;
+
+            // Render Rincian Per Materi
+            const breakdownEl = document.getElementById('topicBreakdown');
+            breakdownEl.innerHTML = '';
+            Object.keys(stats).forEach(topicName => {
+                const st = stats[topicName];
+                if (st.total === 0) return;
+                const pct = Math.round((st.correct / st.total) * 100);
+                const card = document.createElement('div');
+                card.className = 'bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 flex items-center justify-between';
+                card.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl">${st.icon}</span>
+                        <div>
+                            <p class="font-bold text-xs text-slate-800">${topicName}</p>
+                            <p class="text-[11px] text-slate-500">Benar ${st.correct} / ${st.total}</p>
+                        </div>
+                    </div>
+                    <span class="font-display font-bold text-sm px-2.5 py-1 rounded-xl ${pct >= 75 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-200 text-amber-800'}">
+                        ${pct}%
+                    </span>
+                `;
+                breakdownEl.appendChild(card);
+            });
+
+            if (score100 >= 60) {
+                startConfetti();
+            }
+        }
+
+        function reviewAnswers() {
+            playSoundClick();
+            stopConfetti();
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            currentIndex = 0;
+            renderQuestion();
+        }
+
+        function restartSameMode() {
+            startQuiz();
+        }
+
+        function confirmBackHome() {
+            playSoundClick();
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            playSoundClick();
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+
+        function goHome() {
+            playSoundClick();
+            stopConfetti();
+            document.getElementById('confirmModal').classList.add('hidden');
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('homeBtn').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+        }
+
+        // =========================================================================
+        // EFEK CONFETTI PERAYAAN KEMENANGAN
+        // =========================================================================
+        let confettiAnimId = null;
+        function startConfetti() {
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#facc15', '#22c55e', '#f59e0b', '#38bdf8', '#fb7185'];
+            const pieces = Array.from({ length: 90 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                w: Math.random() * 10 + 6,
+                h: Math.random() * 6 + 4,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                vy: Math.random() * 3 + 2,
+                vx: Math.random() * 2 - 1,
+                rot: Math.random() * 360
+            }));
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.y += p.vy;
+                    p.x += p.vx;
+                    p.rot += 3;
+                    if (p.y > canvas.height) p.y = -10;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rot * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+                confettiAnimId = requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        function stopConfetti() {
+            if (confettiAnimId) {
+                cancelAnimationFrame(confettiAnimId);
+                confettiAnimId = null;
+            }
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        window.addEventListener('resize', () => {
+            const canvas = document.getElementById('confettiCanvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
